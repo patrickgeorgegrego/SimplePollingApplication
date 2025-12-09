@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Polling</title>
+    
+    <style>
+        /* ===========================
+           Poll Voting Page Styling (Green Accent)
+        =========================== */
+
+        :root {
+          --bg: #f4f6fa;
+          --text: #1b1f24;
+          --primary: #10b981; /* Green primary color */
+          --primary-hover: #0c9b6f; /* Darker green hover */
+          --card: #ffffff;
+          --border: #d1d5db;
+        }
+
+        body {
+          margin: 0;
+          padding: 0;
+          background: var(--bg);
+          font-family: "Inter", Arial, sans-serif;
+          color: var(--text);
+        }
+
+        h2 {
+          text-align: center;
+          margin-top: 30px;
+          font-size: 26px;
+        }
+
+        .options {
+          width: 80%;
+          max-width: 700px;
+          margin: 0 auto;
+          margin-top: 25px;
+        }
+
+        .options ul {
+          padding: 0;
+          list-style: none;
+        }
+
+        .options li {
+          margin-bottom: 18px;
+        }
+
+        .options li label {
+            display: block;
+            padding: 15px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .options li label:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 8px rgba(16, 185, 129, 0.1);
+        }
+
+        .options input[type="radio"] {
+            margin-right: 15px;
+            transform: scale(1.3); 
+            accent-color: var(--primary);
+        }
+
+        .poll-btn {
+          display: block; 
+          width: 100%;
+          max-width: 700px;
+          padding: 15px;
+          margin: 30px auto; 
+          background: var(--primary);
+          color: white;
+          border: none;
+          border-radius: 8px;
+          font-size: 18px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .poll-btn:hover {
+          background: var(--primary-hover);
+          transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+<h2>Select Only One Candidate</h2>
+
+<form th:action="@{/poll/vote}" method="post">
+    
+    <div class="options">
+        <ul class="candidate-list">
+            <li th:each="c : ${candidates}" class="candidate-item">
+                <label>
+                    <input type="radio" 
+                           name="candidateId" 
+                           th:value="${c.id}" 
+                           required />
+                    <span th:text="${c.candidateName}" class="candidate-name"></span>
+                </label>
+            </li>
+        </ul>
+    </div>
+    
+    <button type="submit" class="poll-btn">Submit My Vote</button>
+    
+</form>
+</body>
+</html>

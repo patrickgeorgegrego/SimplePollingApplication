@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thank You</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 100px; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        h2 { color: #10b981; }
+        a { color: #2563eb; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🗳️ Vote Recorded!</h2>
+        <p>Thank you for participating in the poll. Your vote has been successfully counted.</p>
+        
+        <p><a th:href="@{/logout}">Log Out</a></p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,109 @@
+/* ===========================
+   Admin Dashboard Styling (Green Accent)
+=========================== */
+
+:root {
+  --bg: #f0f2f5;
+  --card: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --primary: #10b981; /* Green accent */
+  --danger: #dc3545;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  font-family: "Inter", Arial, sans-serif;
+  color: var(--text);
+}
+
+h1 {
+  text-align: center;
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+
+table {
+  width: 80%;
+  max-width: 900px; /* Added max width for dashboard */
+  margin: 20px auto;
+  background: var(--card);
+  border-radius: 10px;
+  border-collapse: collapse;
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+th, td {
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left; /* Changed alignment for better reading */
+}
+
+th {
+  background: #f9fafb;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+tr:hover td {
+  background: #f3f4f6;
+}
+
+.vote-count {
+  font-weight: 700;
+  text-align: center;
+  color: var(--primary);
+}
+
+/* Admin Controls Area (Reset Button) */
+.admin-controls {
+    text-align: center;
+    margin: 40px auto;
+    width: 80%;
+    max-width: 900px;
+}
+
+.reset-button, .form-container button {
+    padding: 12px 25px;
+    background: var(--danger); /* Use red for destructive action */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+/* Candidate Add Form Styling */
+.form-container {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 25px;
+    background: var(--card);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.form-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.form-container input[type="text"] {
+    width: 95%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--text);
+}
+
+.form-container button {
+    background-color: var(--primary); /* Green for 'Add' action */
+    margin-top: 10px;
+}

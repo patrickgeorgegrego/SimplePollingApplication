@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Add New Candidate</title>
+    
+    <style>
+        /* ===========================
+           Admin Dashboard Styling (Green Accent)
+           Copied from admin.css to ensure functionality
+        =========================== */
+
+        :root {
+          --bg: #f0f2f5;
+          --card: #ffffff;
+          --text: #111827;
+          --muted: #6b7280;
+          --border: #e5e7eb;
+          --primary: #10b981; /* Green accent */
+          --danger: #dc3545;
+        }
+
+        body {
+          margin: 0;
+          padding: 0;
+          background: var(--bg);
+          font-family: "Inter", Arial, sans-serif;
+          color: var(--text);
+        }
+
+        h1 {
+          text-align: center;
+          margin-top: 30px;
+          margin-bottom: 20px;
+        }
+        
+        .form-container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 25px;
+            background: var(--card);
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .form-container label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .form-container input[type="text"] {
+            width: 95%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            color: var(--text);
+        }
+
+        .form-container button {
+            padding: 12px 25px;
+            background-color: var(--primary); /* Green for 'Add' action */
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 10px;
+        }
+        
+        .form-container button:hover {
+            background-color: #0c9b6f;
+        }
+        
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h1>Add New Candidate Option</h1>
+
+    <form th:action="@{/admin/candidates/add}" th:object="${candidate}" method="post">
+        
+        <div>
+            <label for="candidateName">Candidate Name:</label>
+            <input type="text" id="candidateName" th:field="*{candidateName}" required />
+        </div>
+
+        <button type="submit">Add Candidate</button>
+        <p><a th:href="@{/admin/dashboard}">Cancel</a></p>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+/* ===========================
+   Poll Voting Page Styling (Green Accent)
+=========================== */
+
+:root {
+  --bg: #f4f6fa;
+  --text: #1b1f24;
+  --primary: #10b981; /* Green primary color */
+  --primary-hover: #0c9b6f; /* Darker green hover */
+  --card: #ffffff;
+  --border: #d1d5db;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  font-family: "Inter", Arial, sans-serif;
+  color: var(--text);
+}
+
+h2 {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 26px;
+}
+
+.options {
+  width: 80%;
+  max-width: 700px; /* Added max width for better readability */
+  margin: 0 auto;
+  margin-top: 25px;
+}
+
+.options ul {
+  padding: 0;
+  list-style: none;
+}
+
+.options li {
+  margin-bottom: 18px;
+}
+
+/* Style for the radio button labels/names */
+.options li label {
+    display: block;
+    padding: 15px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.options li label:hover {
+    border-color: var(--primary);
+    box-shadow: 0 4px 8px rgba(16, 185, 129, 0.1); /* Light green shadow */
+}
+
+.options input[type="radio"] {
+    margin-right: 15px;
+    transform: scale(1.3); /* Slightly larger radio button */
+    accent-color: var(--primary); /* Changes native radio color to green */
+}
+
+.poll-btn {
+  /* This button is now outside the list, centered, and submits the whole form */
+  display: block; 
+  width: 100%;
+  max-width: 700px;
+  padding: 15px;
+  margin: 30px auto; 
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.poll-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}

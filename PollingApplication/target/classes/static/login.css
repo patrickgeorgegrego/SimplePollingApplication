@@ -1,0 +1,71 @@
+/* ===========================
+   Modern Login Page Styling (Green Accent)
+=========================== */
+
+:root {
+  --bg: #0d1117; /* Very dark background */
+  --card: #161b22; /* Dark card color */
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --primary: #10b981; /* Green accent */
+  --primary-hover: #0c9b6f; /* Darker Green on hover */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  font-family: "Inter", Arial, sans-serif;
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.login-box {
+  background: var(--card);
+  width: 350px;
+  padding: 28px;
+  border-radius: 10px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.4);
+}
+
+h2 {
+  margin: 0 0 18px 0;
+  text-align: center;
+  font-size: 24px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  background: #0d1117; /* Input matches BG color */
+  border: 1px solid #30363d; /* Dark border */
+  border-radius: 6px;
+  color: var(--text);
+  margin-bottom: 15px;
+  font-size: 15px;
+}
+
+input:focus {
+  border-color: var(--primary); /* Green focus border */
+  outline: none;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: var(--primary); /* Green button */
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: var(--primary-hover);
+}
